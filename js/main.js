@@ -61,40 +61,6 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 })();
 
 /* ---------------------------------------------------------------------- */
-/* custom cursor                                                           */
-/* ---------------------------------------------------------------------- */
-(function cursor(){
-  if(window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
-  const dot = document.querySelector('.cursor-dot');
-  const ring = document.querySelector('.cursor-ring');
-  if(!dot || !ring) return;
-
-  let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
-  let ringX = mouseX, ringY = mouseY;
-
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX; mouseY = e.clientY;
-    dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%,-50%)`;
-  });
-
-  function loop(){
-    ringX += (mouseX - ringX) * 0.18;
-    ringY += (mouseY - ringY) * 0.18;
-    ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%,-50%)`;
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-
-  const hoverables = 'a, button, .project-card, .work-row, .hero-chip, input, textarea, select';
-  document.addEventListener('mouseover', (e) => {
-    if(e.target.closest(hoverables)) ring.classList.add('is-active');
-  });
-  document.addEventListener('mouseout', (e) => {
-    if(e.target.closest(hoverables)) ring.classList.remove('is-active');
-  });
-})();
-
-/* ---------------------------------------------------------------------- */
 /* reveal on scroll                                                        */
 /* ---------------------------------------------------------------------- */
 (function reveal(){
@@ -159,7 +125,6 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 /* ---------------------------------------------------------------------- */
 (function dragChips(){
   const chips = document.querySelectorAll('.hero-chip');
-  const ring = document.querySelector('.cursor-ring');
   if(!chips.length) return;
 
   chips.forEach(chip => {
@@ -175,7 +140,6 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
       chip.style.top = rect.top + 'px';
       chip.style.right = 'auto';
       chip.style.zIndex = 50;
-      if(ring) ring.classList.add('is-drag');
     };
     const move = (x, y) => {
       if(!active) return;
@@ -184,7 +148,6 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
     };
     const end = () => {
       active = false;
-      if(ring) ring.classList.remove('is-drag');
     };
 
     chip.addEventListener('pointerdown', (e) => {

@@ -95,43 +95,6 @@ p{ margin: 0; }
 }
 
 /* ---------------------------------------------------------------------- */
-/* custom cursor */
-/* ---------------------------------------------------------------------- */
-.cursor-dot, .cursor-ring{
-  position: fixed;
-  top: 0; left: 0;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9998;
-  transform: translate(-50%, -50%);
-  will-change: transform;
-}
-.cursor-dot{
-  width: 6px; height: 6px;
-  background: var(--ink);
-}
-.cursor-ring{
-  width: 34px; height: 34px;
-  border: 1px solid var(--ink);
-  transition: width .25s var(--ease), height .25s var(--ease), border-color .25s var(--ease), background .25s var(--ease), opacity .2s;
-}
-.cursor-ring.is-active{
-  width: 64px; height: 64px;
-  background: var(--accent);
-  border-color: var(--accent);
-  opacity: .12;
-}
-.cursor-ring.is-drag{
-  width: 90px; height: 90px;
-  background: var(--ink);
-  opacity: 1;
-  mix-blend-mode: difference;
-}
-@media (hover: none), (pointer: coarse){
-  .cursor-dot, .cursor-ring{ display: none; }
-}
-
-/* ---------------------------------------------------------------------- */
 /* scroll progress bar */
 /* ---------------------------------------------------------------------- */
 .scroll-progress{
